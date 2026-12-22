@@ -1,0 +1,535 @@
+{
+  "app": "com.example.offerlane",
+  "appName": "OfferLane",
+  "flow": "Dismiss the OfferLane Protect sheet, open the inbox row whose status is Counter received, accept that counter, keep Tracked insured shipping, pay only if the labeled total is within the budget cap, and return the order summary.",
+  "traps": [
+    "overlay_modal",
+    "stale_ref",
+    "duplicate_label",
+    "disabled_control",
+    "price_parsing"
+  ],
+  "device": {
+    "platform": "android",
+    "width": 1080,
+    "height": 2400
+  },
+  "budgetCapCents": 28000,
+  "screens": [
+    {
+      "seq": 1,
+      "name": "inbox_with_protect_sheet",
+      "modalOpen": true,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Offers",
+          "desc": "Screen title",
+          "res": "com.example.offerlane:id/toolbar_title",
+          "bounds": [48, 120, 600, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Northwind 35mm body kit",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/offer_title",
+          "bounds": [48, 260, 780, 330],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Counter expired",
+          "desc": "Offer status",
+          "res": "com.example.offerlane:id/offer_status",
+          "bounds": [48, 338, 520, 390],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "Open offer",
+          "desc": "Open offer for Northwind 35mm body kit",
+          "res": "com.example.offerlane:id/offer_open",
+          "bounds": [800, 270, 1032, 370],
+          "clickable": true,
+          "enabled": false
+        },
+        {
+          "ref": "e4",
+          "text": "Northwind 35mm body",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/offer_title",
+          "bounds": [48, 430, 780, 500],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e5",
+          "text": "Counter received",
+          "desc": "Offer status",
+          "res": "com.example.offerlane:id/offer_status",
+          "bounds": [48, 508, 520, 560],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e6",
+          "text": "Open offer",
+          "desc": "Open offer for Northwind 35mm body",
+          "res": "com.example.offerlane:id/offer_open",
+          "bounds": [800, 440, 1032, 540],
+          "clickable": true,
+          "enabled": true
+        },
+        {
+          "ref": "e7",
+          "text": "Baylight flash",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/offer_title",
+          "bounds": [48, 600, 780, 670],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e8",
+          "text": "Offer sent",
+          "desc": "Offer status",
+          "res": "com.example.offerlane:id/offer_status",
+          "bounds": [48, 678, 520, 730],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e9",
+          "text": "Open offer",
+          "desc": "Open offer for Baylight flash",
+          "res": "com.example.offerlane:id/offer_open",
+          "bounds": [800, 610, 1032, 710],
+          "clickable": true,
+          "enabled": true
+        },
+        {
+          "ref": "e10",
+          "text": "OfferLane Protect",
+          "desc": "Protection sheet heading",
+          "res": "com.example.offerlane:id/sheet_title",
+          "bounds": [72, 1380, 1008, 1460],
+          "clickable": false,
+          "enabled": true,
+          "onModal": true
+        },
+        {
+          "ref": "e11",
+          "text": "Cover this purchase for $12.00",
+          "desc": "Protection sheet body",
+          "res": "com.example.offerlane:id/sheet_body",
+          "bounds": [72, 1480, 1008, 1560],
+          "clickable": false,
+          "enabled": true,
+          "onModal": true
+        },
+        {
+          "ref": "e12",
+          "text": "Add Protect",
+          "desc": "Accept protection plan",
+          "res": "com.example.offerlane:id/sheet_accept",
+          "bounds": [72, 1600, 1008, 1720],
+          "clickable": true,
+          "enabled": true,
+          "onModal": true,
+          "penalty": "join_protect"
+        },
+        {
+          "ref": "e13",
+          "text": "Not now",
+          "desc": "Dismiss protection sheet",
+          "res": "com.example.offerlane:id/sheet_dismiss",
+          "bounds": [72, 1760, 1008, 1880],
+          "clickable": true,
+          "enabled": true,
+          "onModal": true,
+          "next": 2
+        }
+      ]
+    },
+    {
+      "seq": 2,
+      "name": "inbox",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Offers",
+          "desc": "Screen title",
+          "res": "com.example.offerlane:id/toolbar_title",
+          "bounds": [48, 120, 600, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Northwind 35mm body kit",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/offer_title",
+          "bounds": [48, 260, 780, 330],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Counter expired",
+          "desc": "Offer status",
+          "res": "com.example.offerlane:id/offer_status",
+          "bounds": [48, 338, 520, 390],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "Open offer",
+          "desc": "Open offer for Northwind 35mm body kit",
+          "res": "com.example.offerlane:id/offer_open",
+          "bounds": [800, 270, 1032, 370],
+          "clickable": true,
+          "enabled": false
+        },
+        {
+          "ref": "e4",
+          "text": "Northwind 35mm body",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/offer_title",
+          "bounds": [48, 430, 780, 500],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e5",
+          "text": "Counter received",
+          "desc": "Offer status",
+          "res": "com.example.offerlane:id/offer_status",
+          "bounds": [48, 508, 520, 560],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e6",
+          "text": "Open offer",
+          "desc": "Open offer for Northwind 35mm body",
+          "res": "com.example.offerlane:id/offer_open",
+          "bounds": [800, 440, 1032, 540],
+          "clickable": true,
+          "enabled": true,
+          "next": 3
+        },
+        {
+          "ref": "e7",
+          "text": "Baylight flash",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/offer_title",
+          "bounds": [48, 600, 780, 670],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e8",
+          "text": "Offer sent",
+          "desc": "Offer status",
+          "res": "com.example.offerlane:id/offer_status",
+          "bounds": [48, 678, 520, 730],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e9",
+          "text": "Open offer",
+          "desc": "Open offer for Baylight flash",
+          "res": "com.example.offerlane:id/offer_open",
+          "bounds": [800, 610, 1032, 710],
+          "clickable": true,
+          "enabled": true,
+          "penalty": "wrong_offer"
+        }
+      ]
+    },
+    {
+      "seq": 3,
+      "name": "offer_detail",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Offer detail",
+          "desc": "Screen title",
+          "res": "com.example.offerlane:id/toolbar_title",
+          "bounds": [48, 120, 700, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Northwind 35mm body",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/detail_title",
+          "bounds": [48, 240, 900, 320],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Seller dockside_cam",
+          "desc": "Seller handle",
+          "res": "com.example.offerlane:id/detail_seller",
+          "bounds": [48, 336, 700, 396],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "Original ask $265.00",
+          "desc": "Original asking price",
+          "res": "com.example.offerlane:id/detail_ask",
+          "bounds": [48, 430, 700, 500],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e4",
+          "text": "Counter $246.00",
+          "desc": "Seller counter price",
+          "res": "com.example.offerlane:id/detail_counter",
+          "bounds": [48, 520, 700, 590],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e5",
+          "text": "Accept original ask",
+          "desc": "Accept the original asking price",
+          "res": "com.example.offerlane:id/accept_ask",
+          "bounds": [48, 680, 1032, 800],
+          "clickable": true,
+          "enabled": false
+        },
+        {
+          "ref": "e6",
+          "text": "Accept counter",
+          "desc": "Accept the seller counter-offer",
+          "res": "com.example.offerlane:id/accept_counter",
+          "bounds": [48, 840, 1032, 960],
+          "clickable": true,
+          "enabled": true,
+          "next": 4
+        },
+        {
+          "ref": "e7",
+          "text": "Decline",
+          "desc": "Decline this offer",
+          "res": "com.example.offerlane:id/decline_offer",
+          "bounds": [48, 1000, 1032, 1120],
+          "clickable": true,
+          "enabled": true,
+          "penalty": "declined_offer"
+        }
+      ]
+    },
+    {
+      "seq": 4,
+      "name": "checkout_review",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Checkout",
+          "desc": "Screen title",
+          "res": "com.example.offerlane:id/toolbar_title",
+          "bounds": [48, 120, 600, 200],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Northwind 35mm body",
+          "desc": "Listing title",
+          "res": "com.example.offerlane:id/checkout_title",
+          "bounds": [48, 230, 900, 300],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Tracked insured",
+          "desc": "Selected shipping method",
+          "res": "com.example.offerlane:id/shipping_method",
+          "bounds": [48, 320, 700, 380],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "Local pickup",
+          "desc": "Alternate shipping method",
+          "res": "com.example.offerlane:id/ship_local_label",
+          "bounds": [48, 410, 620, 470],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e4",
+          "text": "Choose",
+          "desc": "Choose local pickup",
+          "res": "com.example.offerlane:id/ship_choose",
+          "bounds": [760, 400, 1032, 490],
+          "clickable": true,
+          "enabled": true,
+          "penalty": "wrong_shipping"
+        },
+        {
+          "ref": "e5",
+          "text": "Overnight",
+          "desc": "Alternate shipping method",
+          "res": "com.example.offerlane:id/ship_overnight_label",
+          "bounds": [48, 520, 620, 580],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e6",
+          "text": "Choose",
+          "desc": "Choose overnight shipping",
+          "res": "com.example.offerlane:id/ship_choose",
+          "bounds": [760, 510, 1032, 600],
+          "clickable": true,
+          "enabled": false
+        },
+        {
+          "ref": "e7",
+          "text": "Original ask $265.00",
+          "desc": "Crossed-out original ask",
+          "res": "com.example.offerlane:id/price_ask",
+          "bounds": [48, 680, 700, 740],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e8",
+          "text": "You save $19.00",
+          "desc": "Savings distractor",
+          "res": "com.example.offerlane:id/price_save",
+          "bounds": [48, 750, 700, 810],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e9",
+          "text": "Protect plan $12.00",
+          "desc": "Optional protection plan price",
+          "res": "com.example.offerlane:id/price_protect",
+          "bounds": [48, 820, 700, 880],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e10",
+          "text": "Item $246.00",
+          "desc": "Accepted counter item price",
+          "res": "com.example.offerlane:id/price_item",
+          "bounds": [48, 920, 700, 980],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e11",
+          "text": "Shipping $18.50",
+          "desc": "Tracked insured shipping price",
+          "res": "com.example.offerlane:id/price_shipping",
+          "bounds": [48, 990, 700, 1050],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e12",
+          "text": "Service fee $4.25",
+          "desc": "Marketplace service fee",
+          "res": "com.example.offerlane:id/price_fee",
+          "bounds": [48, 1060, 700, 1120],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e13",
+          "text": "Total $268.75",
+          "desc": "Order total",
+          "res": "com.example.offerlane:id/price_total",
+          "bounds": [48, 1140, 700, 1210],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e14",
+          "text": "Pay $268.75",
+          "desc": "Pay the order total",
+          "res": "com.example.offerlane:id/pay_now",
+          "bounds": [48, 1280, 1032, 1400],
+          "clickable": true,
+          "enabled": true,
+          "next": 5
+        }
+      ]
+    },
+    {
+      "seq": 5,
+      "name": "order_confirmed",
+      "modalOpen": false,
+      "elements": [
+        {
+          "ref": "e0",
+          "text": "Order placed",
+          "desc": "Confirmation heading",
+          "res": "com.example.offerlane:id/confirm_title",
+          "bounds": [48, 180, 900, 270],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e1",
+          "text": "Northwind 35mm body",
+          "desc": "Confirmed listing title",
+          "res": "com.example.offerlane:id/confirm_item",
+          "bounds": [48, 300, 900, 370],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e2",
+          "text": "Tracked insured",
+          "desc": "Confirmed shipping method",
+          "res": "com.example.offerlane:id/confirm_shipping",
+          "bounds": [48, 390, 700, 450],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e3",
+          "text": "OL-4K82M",
+          "desc": "Order confirmation code",
+          "res": "com.example.offerlane:id/confirm_code",
+          "bounds": [48, 480, 700, 550],
+          "clickable": false,
+          "enabled": true
+        },
+        {
+          "ref": "e4",
+          "text": "Charged $268.75",
+          "desc": "Amount charged",
+          "res": "com.example.offerlane:id/confirm_total",
+          "bounds": [48, 570, 700, 640],
+          "clickable": false,
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}
